@@ -1,0 +1,11 @@
+server:
+  port: ${BACKEND_PORT:8080}
+
+spring:
+  application:
+    name: semiinsight-backend
+
+semiinsight:
+  version: 0.1.0
+  # Used from Day 2 when the backend forwards validated CSVs to the ETL service.
+  data-service-url: ${DATA_SERVICE_URL:http://localhost:8000}

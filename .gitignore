@@ -1,0 +1,21 @@
+# env / secrets
+.env
+*.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# java
+backend/target/
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
