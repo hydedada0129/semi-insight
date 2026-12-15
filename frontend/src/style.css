@@ -1,13 +1,38 @@
+/* Design tokens. Chart colors follow a validated categorical palette (slots 1–2)
+   and fixed status colors; dark values are chosen separately, not auto-inverted. */
 :root {
-  --bg: #f5f6f8;
+  color-scheme: light;
+  --page: #f9f9f9;
   --surface: #ffffff;
-  --border: #d9dde3;
-  --text: #1c2430;
-  --muted: #5d6877;
-  --ok: #1f9d55;
-  --bad: #d64545;
+  --hover: #f2f2f2;
+  --text: #191919;
+  --text-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.1);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --good: #0aac23;
+  --critical: #dc3c3d;
+  --pass: #b9e3c0; /* light pass tint: far lighter than --critical, so pass/fail never relies on hue alone */
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
-  background: var(--bg);
+  background: var(--page);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --hover: #262626;
+    --text: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.1);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --pass: #24472b;
+  }
 }
 body { margin: 0; }

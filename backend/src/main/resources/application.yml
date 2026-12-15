@@ -4,8 +4,22 @@ server:
 spring:
   application:
     name: semiinsight-backend
+  # Local development defaults, same values as .env.example. Override via environment variables.
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:semiinsight}
+    username: ${POSTGRES_USER:semi}
+    password: ${POSTGRES_PASSWORD:semi_dev_password}
+    hikari:
+      read-only: true          # Day 2 only reads; no write path exists yet
+      maximum-pool-size: 5
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false           # we return our own ErrorResponse format (see GlobalExceptionHandler)
 
 semiinsight:
-  version: 0.1.0
-  # Used from Day 2 when the backend forwards validated CSVs to the ETL service.
+  version: 0.2.0
+  # Used later when the backend forwards validated CSVs to the ETL service.
   data-service-url: ${DATA_SERVICE_URL:http://localhost:8000}

@@ -1,3 +1,5 @@
+import { getJson, toApiError } from './http'
+
 export interface HealthResponse {
   status: string
   service: string
@@ -10,14 +12,12 @@ export type ServiceState =
   | { state: 'up'; data: HealthResponse }
   | { state: 'down'; error: string }
 
-/** Fetch a health endpoint through the Vite dev proxy. Never throws. */
-export async function checkHealth(url: string): Promise<ServiceState> {
+/** Check the backend's health endpoint. Never throws. */
+export async function checkHealth(): Promise<ServiceState> {
   try {
-    const res = await fetch(url, { headers: { Accept: 'application/json' } })
-    if (!res.ok) return { state: 'down', error: `HTTP ${res.status}` }
-    const data = (await res.json()) as HealthResponse
+    const data = await getJson<HealthResponse>('/api/health')
     return data.status === 'UP' ? { state: 'up', data } : { state: 'down', error: data.status }
   } catch (e) {
-    return { state: 'down', error: e instanceof Error ? e.message : String(e) }
+    return { state: 'down', error: toApiError(e).message }
   }
 }

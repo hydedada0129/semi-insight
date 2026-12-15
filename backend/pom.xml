@@ -13,7 +13,7 @@
 
     <groupId>com.semiinsight</groupId>
     <artifactId>backend</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <name>semiinsight-backend</name>
     <description>SemiInsight API gateway: auth, import validation, dashboard APIs</description>
 
@@ -22,11 +22,21 @@
     </properties>
 
     <dependencies>
-        <!-- Day 1: web only. JPA/PostgreSQL, MongoDB and Security are added on Day 2+. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+        <!-- Read-only dashboard queries use plain SQL via JdbcClient (no JPA). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- MongoDB and Security are not used yet. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
