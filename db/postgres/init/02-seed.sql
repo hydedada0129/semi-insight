@@ -11,16 +11,16 @@ INSERT INTO products (id, product_code, name, technology, die_grid_x, die_grid_y
   (1, 'SI-PMIC-A1', 'Demo Power Management IC', '180nm-BCD', 14, 14),
   (2, 'SI-MCU-B2', 'Demo Microcontroller', '40nm-LP', 12, 12);
 
-INSERT INTO import_jobs (id, file_name, status, submitted_by, total_rows, accepted_rows, rejected_rows, error_message, created_at, finished_at) VALUES
-  (1, 'lot-2611-01_results.csv', 'SUCCEEDED', 2, 468, 468, 0, NULL, '2026-11-02T09:00:00Z', '2026-11-02T09:05:00Z'),
-  (2, 'lot-2611-02_results.csv', 'SUCCEEDED', 2, 336, 336, 0, NULL, '2026-11-04T09:00:00Z', '2026-11-04T09:05:00Z'),
-  (3, 'lot-2611-03_results.csv', 'SUCCEEDED', 2, 468, 468, 0, NULL, '2026-11-06T09:00:00Z', '2026-11-06T09:05:00Z'),
-  (4, 'lot-2611-04_results.csv', 'SUCCEEDED', 2, 336, 336, 0, NULL, '2026-11-08T09:00:00Z', '2026-11-08T09:05:00Z'),
-  (5, 'lot-2611-05_results.csv', 'SUCCEEDED', 2, 468, 468, 0, NULL, '2026-11-10T09:00:00Z', '2026-11-10T09:05:00Z'),
-  (6, 'lot-2611-06_results.csv', 'SUCCEEDED', 2, 336, 336, 0, NULL, '2026-11-12T09:00:00Z', '2026-11-12T09:05:00Z'),
-  (7, 'lot-2611-07_results.csv', 'SUCCEEDED', 2, 468, 468, 0, NULL, '2026-11-14T09:00:00Z', '2026-11-14T09:05:00Z'),
-  (8, 'lot-2611-08_results.csv', 'SUCCEEDED', 2, 336, 336, 0, NULL, '2026-11-16T09:00:00Z', '2026-11-16T09:05:00Z'),
-  (9, 'lot-2611-xx_bad_header.csv', 'FAILED', 2, 0, 0, 0, 'Missing required column: bin_code', '2026-11-17T09:00:00Z', '2026-11-17T09:00:03Z');
+INSERT INTO import_jobs (id, file_name, status, lot_code, submitted_by, total_rows, accepted_rows, rejected_rows, error_code, error_message, created_at, finished_at) VALUES
+  (1, 'lot-2611-01_results.csv', 'COMPLETED', 'LOT-2611-01', 2, 468, 468, 0, NULL, NULL, '2026-11-02T09:00:00Z', '2026-11-02T09:05:00Z'),
+  (2, 'lot-2611-02_results.csv', 'COMPLETED', 'LOT-2611-02', 2, 336, 336, 0, NULL, NULL, '2026-11-04T09:00:00Z', '2026-11-04T09:05:00Z'),
+  (3, 'lot-2611-03_results.csv', 'COMPLETED', 'LOT-2611-03', 2, 468, 468, 0, NULL, NULL, '2026-11-06T09:00:00Z', '2026-11-06T09:05:00Z'),
+  (4, 'lot-2611-04_results.csv', 'COMPLETED', 'LOT-2611-04', 2, 336, 336, 0, NULL, NULL, '2026-11-08T09:00:00Z', '2026-11-08T09:05:00Z'),
+  (5, 'lot-2611-05_results.csv', 'COMPLETED', 'LOT-2611-05', 2, 468, 468, 0, NULL, NULL, '2026-11-10T09:00:00Z', '2026-11-10T09:05:00Z'),
+  (6, 'lot-2611-06_results.csv', 'COMPLETED', 'LOT-2611-06', 2, 336, 336, 0, NULL, NULL, '2026-11-12T09:00:00Z', '2026-11-12T09:05:00Z'),
+  (7, 'lot-2611-07_results.csv', 'COMPLETED', 'LOT-2611-07', 2, 468, 468, 0, NULL, NULL, '2026-11-14T09:00:00Z', '2026-11-14T09:05:00Z'),
+  (8, 'lot-2611-08_results.csv', 'COMPLETED', 'LOT-2611-08', 2, 336, 336, 0, NULL, NULL, '2026-11-16T09:00:00Z', '2026-11-16T09:05:00Z'),
+  (9, 'lot-2611-xx_bad_header.csv', 'FAILED', NULL, 2, 0, 0, 0, 'MISSING_COLUMNS', 'Missing required column: bin_code', '2026-11-17T09:00:00Z', '2026-11-17T09:00:03Z');
 
 INSERT INTO lots (id, lot_code, product_id, import_job_id, tested_at) VALUES
   (1, 'LOT-2611-01', 1, 1, '2026-11-02T08:00:00Z'),

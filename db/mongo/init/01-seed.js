@@ -617,3 +617,7 @@ db.anomaly_events.insertMany(withDates([
   }
 ]));
 db.anomaly_events.createIndex({ lotId: 1, detectedAt: -1 });
+
+// Filled by CSV imports (no seed rows): rejected rows with reason and raw content.
+db.createCollection('import_rejections');
+db.import_rejections.createIndex({ importJobId: 1, rowNumber: 1 });

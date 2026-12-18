@@ -172,8 +172,8 @@ def main() -> None:
         lot_yields[lot_id] = lot_yield
         lots.append((lot_id, lot_code, product_id, job_id, iso(lot_time)))
         done = lot_time + timedelta(hours=1, minutes=5)
-        import_jobs.append((job_id, f"{lot_code.lower()}_results.csv", "SUCCEEDED", 2,
-                            lot_total, lot_total, 0, None, iso(lot_time + timedelta(hours=1)), iso(done)))
+        import_jobs.append((job_id, f"{lot_code.lower()}_results.csv", "COMPLETED", lot_code, 2,
+                            lot_total, lot_total, 0, None, None, iso(lot_time + timedelta(hours=1)), iso(done)))
         for i, (stage, msg) in enumerate([
             ("RECEIVED", "File uploaded"),
             ("VALIDATED", "Header and permissions OK"),
@@ -202,8 +202,9 @@ def main() -> None:
     # One failed import (bad header) — no lot created.
     failed_id = len(LOTS) + 1
     failed_at = BASE_TIME + timedelta(days=15, hours=1)
-    import_jobs.append((failed_id, "lot-2611-xx_bad_header.csv", "FAILED", 2, 0, 0, 0,
-                        "Missing required column: bin_code", iso(failed_at), iso(failed_at + timedelta(seconds=3))))
+    import_jobs.append((failed_id, "lot-2611-xx_bad_header.csv", "FAILED", None, 2, 0, 0, 0,
+                        "MISSING_COLUMNS", "Missing required column: bin_code",
+                        iso(failed_at), iso(failed_at + timedelta(seconds=3))))
     for i, (stage, msg) in enumerate([
         ("RECEIVED", "File uploaded"),
         ("VALIDATION_FAILED", "Missing required column: bin_code"),
@@ -233,8 +234,8 @@ def write_sql(import_jobs, lots, wafers, results) -> None:
         "INSERT INTO products (id, product_code, name, technology, die_grid_x, die_grid_y) VALUES\n"
         + values_block(PRODUCTS) + ";",
         "",
-        "INSERT INTO import_jobs (id, file_name, status, submitted_by, total_rows, accepted_rows, "
-        "rejected_rows, error_message, created_at, finished_at) VALUES\n" + values_block(import_jobs) + ";",
+        "INSERT INTO import_jobs (id, file_name, status, lot_code, submitted_by, total_rows, accepted_rows, "
+        "rejected_rows, error_code, error_message, created_at, finished_at) VALUES\n" + values_block(import_jobs) + ";",
         "",
         "INSERT INTO lots (id, lot_code, product_id, import_job_id, tested_at) VALUES\n"
         + values_block(lots) + ";",
@@ -276,6 +277,10 @@ db.import_events.createIndex({{ importJobId: 1, at: 1 }});
 
 db.anomaly_events.insertMany(withDates({docs(anomaly_events)}));
 db.anomaly_events.createIndex({{ lotId: 1, detectedAt: -1 }});
+
+// Filled by CSV imports (no seed rows): rejected rows with reason and raw content.
+db.createCollection('import_rejections');
+db.import_rejections.createIndex({{ importJobId: 1, rowNumber: 1 }});
 """
     MONGO_SEED.write_text(js)
 

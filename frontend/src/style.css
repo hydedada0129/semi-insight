@@ -13,6 +13,7 @@
   --series-1: #257de0;
   --series-2: #f47230;
   --good: #0aac23;
+  --warning: #fbb315;
   --critical: #dc3c3d;
   --pass: #b9e3c0; /* light pass tint: far lighter than --critical, so pass/fail never relies on hue alone */
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

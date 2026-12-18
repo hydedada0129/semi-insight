@@ -25,11 +25,16 @@ CREATE TABLE products (
 CREATE TABLE import_jobs (
     id             BIGSERIAL PRIMARY KEY,
     file_name      VARCHAR(255) NOT NULL,
-    status         VARCHAR(16)  NOT NULL CHECK (status IN ('PENDING', 'RUNNING', 'SUCCEEDED', 'FAILED')),
+    -- PROCESSING -> COMPLETED | COMPLETED_WITH_REJECTIONS | FAILED (see docs/api-contract.md)
+    status         VARCHAR(32)  NOT NULL
+                   CHECK (status IN ('PROCESSING', 'COMPLETED', 'COMPLETED_WITH_REJECTIONS', 'FAILED')),
+    -- Lot code read from the CSV; NULL when the file was rejected before a lot could be identified.
+    lot_code       VARCHAR(32),
     submitted_by   BIGINT       REFERENCES users(id),
     total_rows     INT          NOT NULL DEFAULT 0,
     accepted_rows  INT          NOT NULL DEFAULT 0,
     rejected_rows  INT          NOT NULL DEFAULT 0,
+    error_code     VARCHAR(48),
     error_message  TEXT,
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
     finished_at    TIMESTAMPTZ

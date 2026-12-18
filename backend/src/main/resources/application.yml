@@ -1,5 +1,9 @@
 server:
   port: ${BACKEND_PORT:8080}
+  tomcat:
+    # Let Tomcat read past the multipart limit so oversized uploads get a 413 JSON body
+    # instead of a dropped connection.
+    max-swallow-size: 20MB
 
 spring:
   application:
@@ -10,8 +14,14 @@ spring:
     username: ${POSTGRES_USER:semi}
     password: ${POSTGRES_PASSWORD:semi_dev_password}
     hikari:
-      read-only: true          # Day 2 only reads; no write path exists yet
       maximum-pool-size: 5
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_ROOT_USER:semi}:${MONGO_ROOT_PASSWORD:semi_dev_password}@${MONGO_HOST:localhost}:${MONGO_PORT:27017}/${MONGO_DB:semiinsight}?authSource=admin
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   jackson:
     serialization:
       write-dates-as-timestamps: false
@@ -20,6 +30,8 @@ spring:
       enabled: false           # we return our own ErrorResponse format (see GlobalExceptionHandler)
 
 semiinsight:
-  version: 0.2.0
-  # Used later when the backend forwards validated CSVs to the ETL service.
+  version: 0.3.0
+  # Internal Python ETL service. Only the backend calls it.
   data-service-url: ${DATA_SERVICE_URL:http://localhost:8000}
+  data-service-connect-timeout: 3s
+  data-service-read-timeout: 60s

@@ -5,10 +5,12 @@ import {
   type DashboardFilter, type LotSummary,
 } from './api/dashboard'
 import { checkHealth, type ServiceState } from './api/health'
+import type { ImportJob } from './api/imports'
 import { useRemote } from './composables/useRemote'
 import { int, pct, shortDate } from './format'
 import ChartCard from './components/ChartCard.vue'
 import FilterBar from './components/FilterBar.vue'
+import ImportPanel from './components/ImportPanel.vue'
 import ServiceStatus from './components/ServiceStatus.vue'
 import YieldTrendChart from './components/charts/YieldTrendChart.vue'
 import BinParetoChart from './components/charts/BinParetoChart.vue'
@@ -43,6 +45,17 @@ const paretoSubtitle = computed(() => {
 watch(filter, () => { trend.run(); pareto.run() })
 watch(waferId, (id) => { if (id !== null) wafer.run() })
 
+// After an import: reload the lot list, then point every chart at the new lot
+// (dates cleared so the new lot's test date is inside the range).
+async function onImported(job: ImportJob) {
+  await lots.run()
+  const lot = lotList.value.find((l) => l.id === job.lotId)
+  from.value = ''
+  to.value = ''
+  lotId.value = lot?.id ?? null
+  waferId.value = lot?.wafers[0]?.id ?? waferId.value
+}
+
 onMounted(async () => {
   checkHealth().then((h) => (health.value = h))
   trend.run()
@@ -64,6 +77,7 @@ onMounted(async () => {
     <div v-if="lots.state.value === 'error'" class="banner" role="alert">
       Couldn't load lots ({{ lots.error.value?.code }}): {{ lots.error.value?.message }}
     </div>
+    <ImportPanel @imported="onImported" />
     <FilterBar v-model:from="from" v-model:to="to" v-model:lot-id="lotId" v-model:wafer-id="waferId" :lots="lotList" />
 
     <ChartCard
